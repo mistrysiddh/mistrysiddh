@@ -40,12 +40,10 @@ Currently exploring **Agentic AI, local LLMs, self-hosted infrastructure, and in
 
 | Project | What I'm Exploring |
 |:---|:---|
-| 🧠 **Hermes Agent** | Personal AI assistants, persistent memory, skills, and autonomous workflows |
-| 🦞 **OpenClaw** | AI agents, integrations, and multi-channel assistants |
-| 🏠 **Local AI Lab** | Ollama, Open WebUI, and self-hosted LLM infrastructure |
-| 🍓 **Raspberry Pi** | Lightweight servers, automation, and always-on services |
-| 🔗 **MCP & Agent Skills** | Connecting AI agents with tools, services, and external systems |
-| ⚡ **Self-hosted Infrastructure** | Docker, reverse proxies, monitoring, and secure remote access |
+| 🧠 [Hermes Brain Template](https://github.com/mistrysiddh/hermes-brain-template) | A persistent memory and knowledge management framework for AI agents, built around Obsidian, Markdown, MCP, and automated workflows. |
+| 🧩 [Agent Market](https://github.com/mistrysiddh/agent-market) | A community library for discovering, sharing, and publishing AI agent skills, prompts, and MCP servers. |
+| 🔗 **MCP & Agent Skills** | Connecting AI agents with tools, services, and external systems. |
+| ⚡ **Self-hosted Infrastructure** | Docker, reverse proxies, monitoring, and secure remote access. |
 
 ## 📺 YouTube — Experiments, Builds & Tutorials
 
