@@ -18,7 +18,7 @@ version: "v1.0"
 1. Latest version Windows 11. [Download](https://letsupload.io/2Txxv/21996.1.210529-1541.co_release_CLIENT_CONSUMER_x64FRE_en-us.iso)
 2. Winrar. [Download](https://www.rarlab.com/download.htm)
 3. Rufuse. [Download](https://rufus.ie/)
-4. TPM fix. [Download](https://www.mistrysiddh.tk/files/fix_TPM_error.zip) (if its prompt for password then enter `123`)
+4. TPM fix. [Download](https://www.mistrysiddh.com/files/fix_TPM_error.zip) (if its prompt for password then enter `123`)
 
 ## Windows Insider Registration
 The path for upgrading to 11 requires you to have an activated Windows 10 PC and be subscribed to the insider builds.
@@ -41,7 +41,7 @@ Windows Registry Editor Version 5.00
 "BypassSecureBootCheck"=dword:00000001
 ```
 
-Download Reg File here: [https://www.mistrysiddh.tk/files/win11bypass.reg](https://www.mistrysiddh.tk/files/win11bypass.reg)
+Download Reg File here: [https://www.mistrysiddh.com/files/win11bypass.reg](https://www.mistrysiddh.com/files/win11bypass.reg)
 
 ![Regedit](/images/posts/regedit_jC4CAtccM9.png)
 `REBOOT AFTER MODIFICATIONS MADE`
@@ -63,28 +63,3 @@ Now go back `21996.1.210529-1541.co_release_CLIENT_CONSUMER_x64FRE_en-us (1)` fo
 Congratulation now you have successfully install Windows 11 on your system
 
 ![winver](/images/posts/winver_KHcHK2lCu3.png)
-
-## Mr. Blogger
-
-### Podcast
-
-<iframe src="https://open.spotify.com/embed/show/6p14uYsO8NtWD8tM3wEd4o" width="100%" height="232" frameBorder="0" allowtransparency="true" allow="encrypted-media"></iframe>
-
-### Social Media
-
-- Instagram - [https://instagram.com/mistrysiddh](https://instagram.com/mistrysiddh)
-- Github - [https://guthub.com/mrfoxie](https://guthub.com/mrfoxie)
-- Linkedin - [https://www.linkedin.com/in/SiddhMistry/](https://www.linkedin.com/in/SiddhMistry/)
-- Whatsapp - [Message Me](https://api.whatsapp.com/send?phone=916355040470&text=http%3A%2F%2Fmistrysiddh.tk%2F)
-- Discord - [https://discord.gg/bPrBSbQ2W4](https://discord.gg/bPrBSbQ2W4)
-
-### Donation
-
-- Paypal - [https://paypal.me/mistrysiddh](https://paypal.me/mistrysiddh)
-- Patreon - [https://www.patreon.com/siddhmistry](https://www.patreon.com/siddhmistry)
-- Buymeacoffee - [https://www.buymeacoffee.com/mistrysiddh](https://www.buymeacoffee.com/mistrysiddh)
-
-### Play Store
-
-[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://bit.ly/2Vch9gi)
-

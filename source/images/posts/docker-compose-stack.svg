@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="compose-stack-title compose-stack-desc" id="docker-compose-stack-root">
+        <title id="compose-stack-title">Docker Compose homelab deployment</title>
+        <desc id="compose-stack-desc">Deployment diagram showing a browser client reaching an nginx reverse proxy container, which forwards to an app container, which talks to a Postgres container, all inside one Docker host zone defined by docker-compose.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #docker-compose-stack-root { --color-paper:   #2d3142;
+      --color-ink:     #f5f5f5;
+      --color-muted:   #bfc0c0;
+      --color-accent:  #f08a59;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #docker-compose-stack-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #docker-compose-stack-root .diagram-container { width: 100%; overflow-x: auto; }
+      #docker-compose-stack-root .diagram-container { overflow-x: visible; }</style>
+          <marker id="docker-compose-stack-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+          <marker id="docker-compose-stack-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a95d8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <!-- Zone: docker host (drawn first) -->
+        <rect x="120" y="140" width="760" height="380" rx="8" fill="#f5f5f5" fill-opacity="0.02" stroke="#f5f5f5" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="4,4"/>
+        <rect x="140" y="128" width="220" height="16" fill="#2d3142"/>
+        <text x="148" y="140" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">HOST · DOCKER-COMPOSE</text>
+
+        <!-- Arrows (behind nodes) -->
+        <line x1="500" y1="88" x2="500" y2="180" stroke="#6a95d8" stroke-width="1.2" marker-end="url(#docker-compose-stack-arrow-link)"/>
+        <line x1="500" y1="244" x2="500" y2="280" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#docker-compose-stack-arrow)"/>
+        <line x1="500" y1="344" x2="500" y2="380" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#docker-compose-stack-arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="540" y="120" width="60" height="12" rx="2" fill="#2d3142"/>
+        <text x="570" y="129" fill="#6a95d8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS:443</text>
+
+        <rect x="540" y="254" width="66" height="12" rx="2" fill="#2d3142"/>
+        <text x="573" y="263" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HTTP:3000</text>
+
+        <rect x="540" y="354" width="60" height="12" rx="2" fill="#2d3142"/>
+        <text x="570" y="363" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TCP:5432</text>
+
+        <!-- External: client browser -->
+        <rect x="420" y="40" width="160" height="48" rx="6" fill="#f5f5f5" fill-opacity="0.03" stroke="#f5f5f5" stroke-opacity="0.30" stroke-width="1"/>
+        <text x="500" y="68" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Client browser</text>
+
+        <!-- Node 1: nginx -->
+        <rect x="320" y="180" width="360" height="64" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <rect x="328" y="186" width="30" height="12" rx="2" fill="none" stroke="#f5f5f5" stroke-opacity="0.40" stroke-width="0.8"/>
+        <text x="343" y="195" fill="#f5f5f5" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CTR</text>
+        <text x="500" y="206" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Reverse proxy</text>
+        <rect x="400" y="214" width="200" height="20" rx="4" fill="#f5f5f5" fill-opacity="0.05" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="410" y="228" fill="#f5f5f5" font-size="10" font-family="'Geist', sans-serif">nginx</text>
+        <text x="590" y="228" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">1.25</text>
+
+        <!-- Node 2: app -->
+        <rect x="320" y="280" width="360" height="64" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <rect x="328" y="286" width="30" height="12" rx="2" fill="none" stroke="#f5f5f5" stroke-opacity="0.40" stroke-width="0.8"/>
+        <text x="343" y="295" fill="#f5f5f5" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CTR</text>
+        <text x="500" y="306" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">App service</text>
+        <rect x="400" y="314" width="200" height="20" rx="4" fill="#f5f5f5" fill-opacity="0.05" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="410" y="328" fill="#f5f5f5" font-size="10" font-family="'Geist', sans-serif">app</text>
+        <text x="590" y="328" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">latest</text>
+
+        <!-- Node 3: postgres -->
+        <rect x="320" y="380" width="360" height="64" rx="6" fill="#f5f5f5" fill-opacity="0.05" stroke="#bfc0c0" stroke-width="1"/>
+        <rect x="328" y="386" width="30" height="12" rx="2" fill="none" stroke="#f5f5f5" stroke-opacity="0.40" stroke-width="0.8"/>
+        <text x="343" y="395" fill="#f5f5f5" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CTR</text>
+        <text x="500" y="406" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Database</text>
+        <rect x="400" y="414" width="200" height="20" rx="4" fill="#f5f5f5" fill-opacity="0.05" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="410" y="428" fill="#f5f5f5" font-size="10" font-family="'Geist', sans-serif">postgres</text>
+        <text x="590" y="428" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">16</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="548" x2="960" y2="548" stroke="#f5f5f5" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="40" y="564" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="40" y="580" width="24" height="12" rx="8" fill="#f5f5f5" fill-opacity="0.02" stroke="#f5f5f5" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="72" y="590" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Docker host boundary</text>
+
+        <line x1="280" y1="586" x2="308" y2="586" stroke="#6a95d8" stroke-width="1.2" marker-end="url(#docker-compose-stack-arrow-link)"/>
+        <text x="316" y="590" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">External request</text>
+
+        <line x1="460" y1="586" x2="488" y2="586" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#docker-compose-stack-arrow)"/>
+        <text x="496" y="590" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Internal container traffic</text>
+      </svg>

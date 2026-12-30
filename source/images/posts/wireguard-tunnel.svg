@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wg-tunnel-title wg-tunnel-desc" id="wireguard-tunnel-root">
+        <title id="wg-tunnel-title">WireGuard peer-to-peer tunnel</title>
+        <desc id="wg-tunnel-desc">Architecture diagram showing a laptop client and a WireGuard server exchanging encrypted UDP traffic over a single tunnel, with each peer's key pair and tunnel IP labelled.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #wireguard-tunnel-root { --color-paper:   #2d3142;
+      --color-ink:     #f5f5f5;
+      --color-muted:   #bfc0c0;
+      --color-accent:  #f08a59;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #wireguard-tunnel-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #wireguard-tunnel-root .diagram-container { width: 100%; overflow-x: auto; }
+      #wireguard-tunnel-root .diagram-container { overflow-x: visible; }</style>
+          <marker id="wireguard-tunnel-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f08a59"/></marker>
+          <marker id="wireguard-tunnel-arrow-accent-rev" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#f08a59"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <!-- Tunnel (bidirectional, focal) -->
+        <line x1="360" y1="180" x2="640" y2="180" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#wireguard-tunnel-arrow-accent)" marker-start="url(#wireguard-tunnel-arrow-accent-rev)"/>
+        <rect x="430" y="150" width="140" height="14" rx="2" fill="#2d3142"/>
+        <text x="500" y="160" fill="#f08a59" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">UDP:51820 · ENCRYPTED</text>
+
+        <!-- Peer A: client -->
+        <rect x="120" y="140" width="240" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="240" y="168" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Client laptop</text>
+        <text x="240" y="186" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">PrivateKey: [Peer A]</text>
+        <text x="240" y="200" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">AllowedIPs: 10.8.0.1/32</text>
+        <text x="240" y="214" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Interface: 10.8.0.2/24</text>
+
+        <!-- Peer B: server (focal) -->
+        <rect x="640" y="140" width="240" height="80" rx="6" fill="#f08a59" fill-opacity="0.08" stroke="#f08a59" stroke-width="1"/>
+        <text x="760" y="168" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WireGuard server</text>
+        <text x="760" y="186" fill="#f08a59" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">PrivateKey: [Peer B]</text>
+        <text x="760" y="200" fill="#f08a59" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">AllowedIPs: 0.0.0.0/0</text>
+        <text x="760" y="214" fill="#f08a59" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Interface: 10.8.0.1/24</text>
+
+        <!-- Downstream: internet / LAN access via server -->
+        <line x1="760" y1="220" x2="760" y2="280" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#wireguard-tunnel-arrow-accent)"/>
+        <rect x="700" y="236" width="120" height="12" rx="2" fill="#2d3142"/>
+        <text x="760" y="245" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ROUTED TRAFFIC</text>
+
+        <rect x="640" y="280" width="240" height="56" rx="6" fill="#f5f5f5" fill-opacity="0.03" stroke="#f5f5f5" stroke-opacity="0.30" stroke-width="1"/>
+        <text x="760" y="304" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Home network / internet</text>
+        <text x="760" y="320" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">via server's NAT rule</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="370" x2="960" y2="370" stroke="#f5f5f5" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="40" y="386" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <line x1="40" y1="400" x2="68" y2="400" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#wireguard-tunnel-arrow-accent)"/>
+        <text x="76" y="404" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Encrypted WireGuard tunnel</text>
+
+        <line x1="300" y1="400" x2="328" y2="400" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#wireguard-tunnel-arrow-accent)"/>
+        <text x="336" y="404" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Routed after decryption</text>
+      </svg>

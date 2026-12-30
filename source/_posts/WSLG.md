@@ -17,7 +17,7 @@ version: "v1.0"
 ---
 ## Recaps
 
-In previous post we have seen how to install [Windows Subsystem Linux](https://www.mistrysiddh.tk/posts/wsl2install) in your windows 10, so in this we will see how to use **GUI** on your system without any kind of software or other utilities. The main purpose of using this is so that you can easily use both the windows and Linux apps together on single operating system, after you have installed this WSLG on your system it will look like this.
+In previous post we have seen how to install [Windows Subsystem Linux](https://mistrysiddh.com/2021/06/15/WSL2Install/) in your windows 10, so in this we will see how to use **GUI** on your system without any kind of software or other utilities. The main purpose of using this is so that you can easily use both the windows and Linux apps together on single operating system, after you have installed this WSLG on your system it will look like this.
 
 ![WSLG](/images/posts/WSLg_IntegratedDesktop.png)
 
@@ -37,7 +37,7 @@ WSLg strives to make Linux GUI applications feel native and natural to use on Wi
 
 Before you begin installation of WSLG you have to check few thing on your system so that there is no error while installation. Here are the requirements:
 
-- [x] `Windows 10 Insider Preview build 21362+` (required for now but in future it will be available for normal builds if you aren't on this build then go to setup [Windows Insider](https://www.mistrysiddh.tk/posts/wsl2install/#installation-of-wsl-2) and get latest versions of Insider Preview build)
+- [x] `Windows 10 Insider Preview build 21362+` (required for now but in future it will be available for normal builds if you aren't on this build then go to setup [Windows Insider](https://mistrysiddh.com/2021/06/15/WSL2Install/#installation-of-wsl-2) and get latest versions of Insider Preview build)
 - [x] Choose your GPU (if you have already install drivers then you can skip this steps)
   - [x] [AMD GPU driver for WSL](https://community.amd.com/community/radeon-pro-graphics/blog/2020/06/17/announcing-amd-support-for-gpu-accelerated-machine-learning-training-on-windows-10)
   - [x] [Intel GPU driver for WSL](https://downloadcenter.intel.com/download/29526)
@@ -45,7 +45,7 @@ Before you begin installation of WSLG you have to check few thing on your system
 
 ### Install instructions
 
-I assume that you have installed WSL on your system but if you haven't installed it yet then go to [WSL2 Installation](https://www.mistrysiddh.tk/posts/ws2install/) and install it. Moving further If you have an existing WSL installation without WSLg and want to update to the latest version of WSL which includes WSLg, run the command `wsl --update` from an elevated command prompt, and also download and install [Linux GUI support](https://github.com/microsoft/wslg/releases/tag/v1.0.24) on your system so that the software requirement to run WSLg will be installed automatically. 
+I assume that you have installed WSL on your system but if you haven't installed it yet then go to [WSL2 Installation](https://mistrysiddh.com/2021/06/15/WSL2Install/) and install it. Moving further If you have an existing WSL installation without WSLg and want to update to the latest version of WSL which includes WSLg, run the command `wsl --update` from an elevated command prompt, and also download and install [Linux GUI support](https://github.com/microsoft/wslg/releases/tag/v1.0.24) on your system so that the software requirement to run WSLg will be installed automatically. 
 
 Please note that WSLg is only compatible with WSL 2 and will not work for WSL distribution configured to work in WSL 1 mode. Verify that your Linux distro is configured for running in WSL 2 mode, if not switch to WSL 2. While you can continue to run Linux distro in WSL 1 mode after installing WSLg if you so desired, a distro configured to run in WSL 1 mode will not be able to communicate with WSLg and will not be able to run GUI applications.
 

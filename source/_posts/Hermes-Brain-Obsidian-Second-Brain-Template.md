@@ -17,9 +17,9 @@ tags:
   - privacy
   - agent skills
 date: 2026-10-30 12:00:00
-updated: 2026-11-02 09:00:00
+updated: 2026-11-02 18:00:00
 featured: true
-version: "v1.37+"
+version: "v1.37.0"
 ---
 
 ![Hermes Brain graph view](/images/posts/hermes-brain-graph-view.png)
@@ -37,7 +37,7 @@ So I built **Hermes Brain**: an Obsidian vault template that sits next to your a
 
 It is free, MIT-licensed, and lives here: [github.com/mistrysiddh/hermes-brain-template](https://github.com/mistrysiddh/hermes-brain-template).
 
-Since its initial release, the project has evolved into a full-fledged agent intelligence system (**v1.37+**), featuring multi-harness agent skills, offline semantic search, cognitive reflection cycles, and automated vault curation.
+Since its initial release, the project has grown through 40+ releases into a full-fledged agent intelligence system (currently **v1.37.0**), featuring 15+ multi-harness agent skills, offline semantic search, cognitive reflection cycles, a decision log, and automated vault curation.
 
 ---
 
@@ -67,13 +67,25 @@ The vault implements the **PARA method** (Projects, Areas, Resources, Archives) 
 |---|---|
 | `01-Projects/` | Active projects, Architecture Decision Records (`ADR/`), and Dataview project databases (`Projects.base`) |
 | `02-Areas/` | Human alignment profile (`User-Profile.md`), installed skills catalog, team rosters, and the [[Personality-Judgment-Framework]] |
-| `03-Resources/` | Maps of Content (AI/ML, Cybersecurity, Agentic Architecture, Tech Stack), technical guides, and deep research notes |
-| `04-Archives/` | Daily session timeline, chat correlations, memory review Kanban staging, and automated audit logs |
+| `03-Resources/` | Maps of Content (AI/ML, Cybersecurity, Agentic Architecture, Tech Stack), technical guides, deep research notes, plus `Decisions/`, `Principles/` and `Axioms.md` |
+| `04-Archives/` | Daily session timeline, chat correlations, memory review Kanban staging, audit reports, and `Cron/` logs and cron-run sessions (kept separate from real chats) |
 | `_System/` | Note templates, visual architecture canvases (`Memory-Pipeline.canvas`), and cross-platform automation scripts |
 
 It comes preconfigured with **Dataview**, **Kanban**, **Local REST API**, and **Smart Connections** plugins, two dark themes (**Tokyo Night** and **Nemoclaw**), and a unified `Dashboard.md` tracking active projects, token telemetry, archiver health, and skill analytics.
 
 It also bundles an **MCP Server** (`hermes_brain_mcp.py`) that exposes tools like `vault_search`, `read_note`, and `stage_memory_candidate` directly to local and remote LLM agents.
+
+---
+
+## Decisions, Principles & Axioms
+
+Added in v1.24, this is a knowledge layer built for how agents actually reason, not just search:
+
+- **`Decisions/`**: log hard-to-reverse choices with a mandatory **Alternatives Rejected** section. It is the most valuable part, because it stops your agent re-proposing an idea you already considered and rejected months ago.
+- **`Principles/`**: standing rules distilled from repeated decisions ("we always do X", not just "we chose X on this date").
+- **`Axioms.md`**: the few foundational beliefs everything else derives from. It ships empty on purpose, because these should be yours.
+
+Notes link to each other (`derived_from`, `evidenced_by`), so an agent can trace *why* a rule exists.
 
 ---
 
@@ -88,7 +100,18 @@ Hermes Brain is no longer just a passive note repository. It ships with a suite 
 - 📡 **`radar` (`radar.py`)**: Standing surveillance on blogs, news feeds, and arXiv papers, producing curated daily/weekly intelligence digests.
 - 📊 **`metrics` (`metrics.py`)**: Generates timestamped snapshots of vault growth, link density, tag distribution, and stale content.
 - 🎯 **`quiz` (`quiz.py`)**: Generates active-recall questions directly from your notes to reinforce learned concepts.
-- 🤖 **Specialized Subagents**: Decomposed agent roles (`researcher`, `graph-analyst`, `curator`, `ingestor`, `linker`, `reviewer`) that execute focused vault tasks without hallucinating or overloading context.
+- 🧠 **`converse-learn` (`converse_learn.py`)**: Reviews sessions and extracts learnings into memory, lessons, skills, or project docs, confirmation-first.
+- 🗂️ **`zknote` (`zknote.py`)**: Zettelkasten workflow with fleeting and literature notes, MOC building, note splitting, and orphan and weak-link detection.
+- 🧹 **`merge-duplicate` (`merge_duplicate.py`)**: Finds near-duplicate notes (Jaccard similarity), flags divisive topics instead of auto-merging, and can atomize large notes by heading.
+- 🧭 **`unstuck-decide` (`unstuck_decide.py`)**: Structured antidotes for roadblocks, plus pros/cons, 2x2 matrix, and weighted-criteria decision modes.
+- 📝 **`auto-changelog` (`auto_changelog.py`)**: Builds a Keep-a-Changelog file from conventional commits.
+- 👋 **`onboarding` (`onboarding.py`)**: Conversational setup of your profile, integrations, and PARA structure check.
+- ✍️ **`prompt-quality` (`prompt_quality.py`)**: Scores prompts 0-100 on clarity, specificity, actionability, structure, and completeness, with improvement tips.
+- 🔁 **`self-improvement` (`self_improvement_agent.py`)**: Routes grunt work to small models and orchestration to large ones, with a self-evaluation loop.
+- 🔬 **`pm-skills` (`pm_skills_examination.py`)** and **`sota-scan` (`sota_scan.py`)**: Compare skill-pack repos, and benchmark this repo against comparators with a ranked gap list.
+- 🤖 **Specialized Subagents (`subagents.py`)**: Decomposed roles (`researcher`, `graph-analyst`, `curator`, `ingestor`, `linker`, `reviewer`) that execute focused vault tasks without overloading context.
+
+Every skill defaults to `--dry-run` and only writes with `--apply`/`--save`, so you stay the approver here too.
 
 ---
 
@@ -109,7 +132,7 @@ Unlike cloud-dependent memory tools, Hermes Brain emphasizes local privacy:
 | **Human review before "memory"** | ✅ Staged candidate review | ❌ Lost in logs | ❌ Auto-embedded, opaque | N/A |
 | **Readable without special tooling** | ✅ Pure Markdown | ✅ Unstructured | ❌ Requires vendor UI/API | ✅ |
 | **No vendor lock-in** | ✅ Pure Git repo | ✅ | ❌ Proprietary | ✅ |
-| **Multi-harness agent skills** | ✅ 7+ Built-in skills | ❌ | ❌ | ❌ |
+| **Multi-harness agent skills** | ✅ 15+ built-in skills | ❌ | ❌ | ❌ |
 | **Offline semantic search** | ✅ 22MB local model | ❌ | Varies | Optional plugin |
 | **Out-of-the-box agent wiring** | ✅ MCP + Hermes cron | N/A | ❌ Custom setup | ❌ |
 
@@ -150,6 +173,12 @@ python _System/Scripts/hermes_brain_mcp.py --test
 python _System/Scripts/promote_memory.py --list
 ```
 
+The installer also runs `verify_install` automatically, checking the folder structure, required plugins, MCP server, memory pipeline, and `User-Profile.md` integrity.
+
+### Grow Into It: Opt-in Feature Packs
+
+`_System/Scripts/features/` lets you adopt the template gradually: **beginner** (archiving and memory promotion, the default), **analyst** (semantic search, tagging, dashboards), **poweruser** (forecasting, audit, drift checks), and **experimental**.
+
 ### Other Ways to Try
 
 - **One paste into Hermes (`INSTALL_PROMPT.md`)**: Copy the master prompt directly into your Hermes chat to install the vault and schedule the hourly cron job automatically.
@@ -163,6 +192,8 @@ python _System/Scripts/promote_memory.py --list
 - **Structure Only**: The repository contains no private chat history, API keys, or personal data. A GitHub Action workflow (`personal-data-guard`) actively blocks accidental secrets.
 - **Git-Ignored Personal Paths**: `Daily/`, `Memory-Review/`, `.smart-env/`, and plugin `data.json` files are excluded by default.
 - **Safe Template Updates**: Running `update.sh` / `update.ps1` pulls the latest code, templates, and skills while strictly preserving your `User-Profile.md` and personal notes.
+- **Local Git Safety Net**: `session_git_snapshot.py` auto-commits a local snapshot at session end (never pushes), and refuses to commit if it spots API keys or private keys. Wire it to `on_session_end` as a cheap undo button for bad multi-file agent edits.
+- **Template Drift Checker**: `template_drift.py` compares your vault to the latest release by SHA256 and marks each file safe-to-update, customized, outdated, or missing.
 - **Process Concurrency Locking**: The session archiver uses exclusive `.hourly_archive.lock` protection so background crons and on-demand `archive_now.py` runs never corrupt `manifest.jsonl`.
 
 ---

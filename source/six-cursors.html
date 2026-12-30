@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Six Cursors — Built Live</title>
+<style>
+  :root{ --acc:#4a9eff; --navy:#0a1628; --grid:rgba(74,158,255,.07); }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;height:100%;width:100%;
+    background-color:var(--navy);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:42px 42px;
+    overflow:hidden;
+    font-family:'Segoe UI',system-ui,sans-serif;
+    color:#cfe3fb;
+  }
+  html.nocursor, html.nocursor *{ cursor:none !important; }
+
+  #stage{position:absolute;inset:0;z-index:9;pointer-events:none;}
+
+  .coverlabel{
+    position:absolute;z-index:2;font-family:monospace;font-size:11px;
+    letter-spacing:.08em;color:#4a9eff;opacity:.8;text-transform:uppercase;
+  }
+  .coverlabel.tl{ top:18px; left:22px; }
+  .coverlabel.br{ bottom:18px; right:22px; text-align:right; }
+
+  .hero{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:1;
+  }
+  .hero h1{
+    font-size:4rem;margin:0;
+    color:#eaf3ff;
+    opacity:0;
+  }
+  .hero h1.on{ opacity:1; }
+
+  .hero p{color:#7ea3c9;font-size:1.1rem;margin-top:.5rem;opacity:0;font-family:monospace;}
+  .hero p.on{opacity:1;}
+  .ch{opacity:0;}
+  .ch.v{opacity:1;}
+
+  footer{
+    position:absolute;bottom:14px;width:100%;text-align:center;
+    color:#4a6a8c;font-size:12px;z-index:1;opacity:0;font-family:monospace;
+  }
+  footer.on{opacity:1;}
+
+  /* ---- build-wire (the growing measurement box) ---- */
+  .wire{
+    position:absolute;z-index:8;pointer-events:none;
+    border:1.5px dashed var(--acc);
+    background:rgba(74,158,255,.06);
+  }
+  .wire em{
+    position:absolute;bottom:-20px;left:0;
+    font-style:normal;font-size:11px;color:var(--acc);
+    font-family:monospace;white-space:nowrap;
+  }
+  .wire.out{ opacity:0; transition:opacity .2s; }
+
+  /* ---- agent cursor ---- */
+  .agent{
+    position:absolute;top:0;left:0;width:0;height:0;
+    z-index:10;pointer-events:none;
+  }
+  .agent svg{position:absolute;top:0;left:0;width:18px;height:18px;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));}
+  .agent label{
+    position:absolute;top:18px;left:22px;font-size:9px;
+    padding:2px 6px;border-radius:3px;white-space:nowrap;
+    color:#0a1628;font-weight:700;font-family:monospace;
+    text-transform:uppercase;letter-spacing:.04em;
+  }
+  .agent.click svg{ animation:clickPulse .22s ease-out; }
+  @keyframes clickPulse{ 0%{transform:scale(1)} 40%{transform:scale(.72)} 100%{transform:scale(1)} }
+
+  #hint{
+    position:absolute;bottom:40px;width:100%;text-align:center;
+    color:#4a6a8c;font-size:12px;z-index:20;font-family:monospace;
+  }
+
+  /* ---- mistake / fix beat ---- */
+  .hero p.mistake{ color:#f87171; text-decoration:underline wavy #f87171; animation:shake .35s; }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .hero p.fixed{ animation:fixFlash .6s ease-out; }
+  @keyframes fixFlash{ 0%{color:#4ade80} 100%{color:#9aa0b4} }
+
+  .badge{
+    position:absolute;z-index:11;font-size:11px;padding:2px 7px;
+    border:1px solid;border-radius:5px;background:#0b0d12;
+    pointer-events:none;white-space:nowrap;
+    animation:badgeIn .2s ease-out;
+  }
+  @keyframes badgeIn{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ---- your actual mouse, marked separately from the 6 bots ---- */
+  #youCursor{
+    position:fixed;top:0;left:0;width:0;height:0;
+    z-index:12;pointer-events:none;opacity:0;
+  }
+  #youCursor svg{position:absolute;top:0;left:0;width:18px;height:18px;
+    filter:drop-shadow(0 0 6px #fff) drop-shadow(0 2px 4px rgba(0,0,0,.6));}
+  #youCursor label{
+    position:absolute;top:18px;left:22px;font-size:10px;
+    padding:2px 6px;border-radius:5px;white-space:nowrap;
+    background:#fff;color:#0b0d12;font-weight:700;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div class="coverlabel tl">DWG. COVER SHEET — SIX CURSORS</div>
+<div class="coverlabel br">DWG-00006 / REV-I<br>SCALE 1:1 · mistrysiddh.com</div>
+<div id="youCursor"><svg viewBox="0 0 24 24" fill="none"><path d="M3 2 L21 12 L13 13 L9 21 Z" fill="#ffffff" stroke="#0b0d12" stroke-width="1"/></svg><label>You</label></div>
+
+<div class="hero" data-block>
+  <h1 data-b="text">six cursors, one chaos</h1>
+  <p data-b="text" data-glitch="true" data-wrong="you, me, and four bots who totally tested this already">you, me, and the four bots wandering the same screen</p>
+</div>
+
+<footer data-block data-b="text">built by Nisha · for Sid 🐾</footer>
+
+<div id="hint">press space to replay the build</div>
+
+<script>
+const HUES   = ["#4a9eff","#38bdf8","#22d3ee","#fbbf24","#a78bfa","#f87171"];
+const NAMES  = ["Sid","Nisha","Codex","Ledger","Vox","Argus"];
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const rnd = (a=1,b) => b===undefined ? Math.random()*a : a + Math.random()*(b-a);
+const ease = k => k<.5 ? 4*k*k*k : 1 - Math.pow(-2*k+2,3)/2;
+const stage = $('#stage');
+
+/* ---- virtual clock everything runs on ---- */
+let vt = 0;
+const timers = new Set(), tweens = new Set();
+const wait  = ms => new Promise(res => timers.add({ t: vt + ms, res }));
+const tween = (dur, fn) => new Promise(res => tweens.add({ t0: vt, dur: Math.max(1,dur), fn, res }));
+
+const rectOf = el => { const r = el.getBoundingClientRect(); return { x:r.left+scrollX, y:r.top+scrollY, w:r.width, h:r.height }; };
+
+/* ---- agent (cursor). names/colors below are from a fixed local
+   array, never user input, so this small innerHTML template is safe. ---- */
+const ARROW = c => `<svg viewBox="0 0 24 24" fill="none"><path d="M3 2 L21 12 L13 13 L9 21 Z" fill="${c}" stroke="white" stroke-width="1"/></svg>`;
+const agents = [];
+const orbitCenter = () => ({ x: scrollX + innerWidth/2, y: scrollY + innerHeight/2 });
+
+class Agent{
+  constructor(i){
+    this.i=i; this.color=HUES[i]; this.idle=true;
+    this.x = innerWidth/2 + rnd(-40,40); this.y = innerHeight/2 + rnd(-40,40);
+    this.vx=0; this.vy=0;
+    this.phase = rnd(Math.PI*2); this.rad = rnd(.75,1.25); this.w = rnd(.9,1.5)*(Math.random()<.5?1:-1);
+    const el = this.el = document.createElement('div'); el.className='agent';
+    el.innerHTML = ARROW(this.color) + `<label style="background:${this.color}">${NAMES[i]}</label>`;
+    stage.appendChild(el);
+  }
+  click(){ this.el.classList.remove('click'); void this.el.offsetWidth; this.el.classList.add('click'); }
+  moveTo(x,y,o={}){
+    const sx=this.x, sy=this.y, dx=x-sx, dy=y-sy, d=Math.hypot(dx,dy)||1;
+    const dur = o.dur ?? clamp(170 + d*.5, 210, 760);
+    const bend = o.straight ? 0 : rnd(-1,1)*Math.min(140, d*.3);
+    const cx=(sx+x)/2 - dy/d*bend, cy=(sy+y)/2 + dx/d*bend;
+    this.vx=this.vy=0;
+    return tween(dur, k=>{ const e=ease(k), u=1-e; this.x=u*u*sx+2*u*e*cx+e*e*x; this.y=u*u*sy+2*u*e*cy+e*e*y; });
+  }
+  drift(dt,t){
+    const c = orbitCenter(), R = Math.min(innerWidth,innerHeight)*.16*this.rad + 30;
+    const a = this.phase + t*.0011*this.w;
+    const tx = c.x + Math.cos(a)*R*(1+.18*Math.sin(t*.002+this.i)), ty = c.y + Math.sin(a)*R;
+    const k=5, max=2200;
+    let dvx=(tx-this.x)*k, dvy=(ty-this.y)*k; const m=Math.hypot(dvx,dvy); if(m>max){dvx*=max/m; dvy*=max/m;}
+    const s=Math.min(1, dt*.006); this.vx += (dvx-this.vx)*s; this.vy += (dvy-this.vy)*s;
+    this.x += this.vx*dt/1000; this.y += this.vy*dt/1000;
+  }
+  render(){ this.el.style.transform = `translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0)`; }
+}
+
+/* ---- job queue: idle agents grab the nearest job ---- */
+const queue = [], waiters = [];
+function enqueue(job, at, prefer){
+  if(waiters.length){
+    let bi=0, bd=Infinity;
+    waiters.forEach((w,i)=>{ const d = prefer===w.a ? -1 : at ? Math.hypot(w.a.x-at.x, w.a.y-at.y) : 0; if(d<bd){bd=d;bi=i;} });
+    waiters.splice(bi,1)[0].res(job);
+  } else queue.push(job);
+}
+const dispatch = (fn, at, prefer) => new Promise(res => enqueue(async a => { try{ await fn(a); } catch(e){ console.error(e); } res(); }, at, prefer));
+async function live(a){
+  for(;;){ const job = queue.shift() || await new Promise(res => waiters.push({a,res})); a.idle=false; await job(a); a.idle=true; }
+}
+
+/* ---- blocks / items ---- */
+const blocks = $$('[data-block]').map(el=>{
+  const els = [el, ...$$('[data-b]', el)].filter(x => x.hasAttribute('data-b') && x.closest('[data-block]')===el);
+  const items = els.map(e=>({el:e, wire:null, orig:e.innerHTML}));
+  return { el, items, promise:null };
+});
+
+function mkWire(r){
+  const w = document.createElement('div'); w.className='wire';
+  w.innerHTML = '<em></em>';
+  w.style.cssText = `left:${r.x}px;top:${r.y}px;width:0;height:0`;
+  stage.appendChild(w); return w;
+}
+async function wireJob(a, it){
+  const r = rectOf(it.el);
+  await a.moveTo(r.x, r.y);
+  const w = it.wire = mkWire(r), dim = w.lastChild, sx=a.x, sy=a.y;
+  await tween(clamp(150 + Math.hypot(r.w,r.h)*.3, 190, 560), k=>{
+    const e = ease(k); a.x = sx + r.w*e; a.y = sy + r.h*e;
+    w.style.width = r.w*e + 'px'; w.style.height = r.h*e + 'px';
+    dim.textContent = Math.round(r.w*e) + ' × ' + Math.round(r.h*e);
+  });
+}
+function splitChars(el){
+  const orig = el.innerHTML, spans = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes=[];
+  while(tw.nextNode()) nodes.push(tw.currentNode);
+  for(const n of nodes){ const f=document.createDocumentFragment(); for(const ch of n.textContent){ const s=document.createElement('span'); s.className='ch'; s.textContent=ch; f.appendChild(s); spans.push(s);} n.replaceWith(f); }
+  return { orig, spans };
+}
+async function typeIn(el, a){
+  const { orig, spans } = splitChars(el), n = spans.length; el.classList.add('on'); let shown=0;
+  await tween(clamp(n*15, 170, 980), k=>{
+    const upto = Math.round(k*n); if(upto<=shown) return;
+    for(let i=shown;i<upto;i++) spans[i].classList.add('v'); shown=upto;
+    const r = spans[upto-1].getBoundingClientRect(); if(r.height){ a.x = r.right+scrollX+2; a.y = r.top+r.height/2+scrollY; }
+  });
+  el.innerHTML = orig; el.classList.add('on');
+}
+async function resolveJob(a, it){
+  const el = it.el, r = rectOf(el);
+  await a.moveTo(r.x+3, r.y + Math.min(r.h/2, 14));
+  await typeIn(el, a);
+  if(it.wire){ const w = it.wire; w.classList.add('out'); setTimeout(()=>w.remove(),200); it.wire=null; }
+}
+
+/* ---- mistake / fix beat ---- */
+function showBadge(text, color, x, y, dur=900){
+  const b = document.createElement('div'); b.className='badge'; b.textContent=text;
+  b.style.cssText = `left:${x}px;top:${y}px;color:${color};border-color:${color}`;
+  stage.appendChild(b);
+  setTimeout(()=>b.remove(), dur);
+}
+async function typeText(el, a, text){
+  el.textContent = ''; const n = text.length;
+  await tween(clamp(n*18, 170, 900), k=>{
+    const upto = Math.round(k*n);
+    el.textContent = text.slice(0, upto);
+    a.x = rectOf(el).x + el.getBoundingClientRect().width + 2; a.y = rectOf(el).y + 10;
+  });
+}
+async function eraseText(el, a){
+  const text = el.textContent, n = text.length;
+  await tween(clamp(n*9, 120, 420), k=>{
+    const left = Math.max(0, n - Math.round(k*n));
+    el.textContent = text.slice(0, left);
+  });
+}
+async function wrongTypeJob(a, it){
+  const el = it.el, wrong = el.dataset.wrong, r = rectOf(el);
+  await a.moveTo(r.x+3, r.y + Math.min(r.h/2, 14));
+  el.classList.add('mistake');
+  await typeText(el, a, wrong);
+  showBadge(`⚠ ${a.i===2?'Codex':'uh oh'}: unverified`, '#f87171', a.x+6, a.y-26);
+  a.click();
+  await wait(250);
+  // busted — make a run for it
+  showBadge('🏃 not my bug!', '#f87171', a.x+6, a.y-26, 1100);
+  const corner = Math.floor(rnd(4));
+  const fx = scrollX + (corner % 2 === 0 ? -70 : innerWidth + 70);
+  const fy = scrollY + (corner < 2 ? -50 : innerHeight + 50);
+  await a.moveTo(fx, fy, { dur: 480, straight: true });
+  await wait(500);
+}
+async function fixJob(a, it){
+  const el = it.el, orig = it.orig, r = rectOf(el);
+  await a.moveTo(r.x + rectOf(el).w, r.y + Math.min(r.h/2, 14));
+  await eraseText(el, a);
+  el.classList.remove('mistake');
+  el.innerHTML = orig;
+  const { spans } = splitChars(el);
+  spans.forEach(s=>s.classList.add('v'));
+  el.classList.add('on');
+  await wait(60);
+  el.classList.add('fixed');
+  showBadge('✓ verified — fixed', '#4ade80', a.x+6, a.y-26);
+  a.click();
+  await wait(600);
+  el.classList.remove('fixed');
+  if(it.wire){ const w = it.wire; w.classList.add('out'); setTimeout(()=>w.remove(),200); it.wire=null; }
+}
+async function glitchSequence(it, at){
+  await dispatch(a=>wrongTypeJob(a,it), at, agents[2]);
+  await wait(300);
+  await dispatch(a=>fixJob(a,it), at, agents[1]);
+}
+
+function buildBlock(b){
+  if(b.promise) return b.promise;
+  return b.promise = (async () => {
+    const at = it => { const r = rectOf(it.el); return { x:r.x, y:r.y }; };
+    const p1 = []; for(const it of b.items){ p1.push(dispatch(a=>wireJob(a,it), at(it))); await wait(42); }
+    await Promise.all(p1); await wait(240);
+    const p2 = [];
+    for(const it of b.items){
+      if(it.el.dataset.glitch === 'true'){ p2.push(glitchSequence(it, at(it))); }
+      else { p2.push(dispatch(a=>resolveJob(a,it), at(it))); }
+      await wait(64);
+    }
+    await Promise.all(p2);
+  })();
+}
+
+/* ---- run build then settle into orbit ---- */
+let started = false;
+async function start(){
+  if(started) return; started = true;
+  $('#hint').style.opacity = 0;
+  for(const b of blocks) await buildBlock(b);
+}
+
+/* ---- main loop ---- */
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(50, now-last); last = now;
+  vt += dt;
+  for(const tm of [...timers]) if(vt >= tm.t){ timers.delete(tm); tm.res(); }
+  for(const tw of [...tweens]){ const k = Math.min(1, (vt-tw.t0)/tw.dur); tw.fn(k); if(k>=1){ tweens.delete(tw); tw.res(); } }
+  for(const a of agents) if(a.idle) a.drift(dt, now);
+  for(const a of agents) a.render();
+  requestAnimationFrame(frame);
+}
+
+for(let i=0;i<6;i++){ const a = new Agent(i); agents.push(a); live(a); }
+requestAnimationFrame(t=>{ last=t; frame(t); });
+setTimeout(start, 700);
+
+/* ---- your real mouse — a 7th, distinctly-colored marker, shown alongside the real OS pointer ---- */
+const youEl = $('#youCursor');
+addEventListener('pointermove', e => {
+  youEl.style.opacity = 1;
+  youEl.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+});
+addEventListener('pointerleave', () => { youEl.style.opacity = 0; });
+document.addEventListener('mouseleave', e => { if(!e.relatedTarget) youEl.style.opacity = 0; });
+
+addEventListener('keydown', e=>{
+  if(e.key===' '){ e.preventDefault(); location.reload(); }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="php2shell-flow-title php2shell-flow-desc" id="php2shell-attack-chain-root">
+        <title id="php2shell-flow-title">PHP2Shell attack chain (CVE-2026-109618 / CVE-2026-109619)</title>
+        <desc id="php2shell-flow-desc">Flowchart showing the four-stage PHP2Shell exploit chain: an out-of-memory bailout leaves a stale unserializer pointer, a crafted multipart upload reclaims the freed memory before request init, a fake PHP object with a system() destructor is forged in that memory, and session cleanup triggers it to execute the attacker's command.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #php2shell-attack-chain-root { --color-paper:   #2d3142;
+      --color-ink:     #f5f5f5;
+      --color-muted:   #bfc0c0;
+      --color-accent:  #f08a59;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #php2shell-attack-chain-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #php2shell-attack-chain-root .diagram-container { width: 100%; overflow-x: auto; }
+      #php2shell-attack-chain-root .diagram-container { overflow-x: visible; }</style>
+          <marker id="php2shell-attack-chain-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+          <marker id="php2shell-attack-chain-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f08a59"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <!-- Arrows (drawn first, behind nodes) -->
+        <line x1="500" y1="88" x2="500" y2="120" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#php2shell-attack-chain-arrow)"/>
+        <line x1="500" y1="184" x2="500" y2="212" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#php2shell-attack-chain-arrow)"/>
+        <line x1="500" y1="276" x2="500" y2="304" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#php2shell-attack-chain-arrow)"/>
+        <line x1="500" y1="368" x2="500" y2="396" stroke="#f08a59" stroke-width="1.4" marker-end="url(#php2shell-attack-chain-arrow-accent)"/>
+
+        <!-- Node 1: start oval -->
+        <rect x="320" y="40" width="360" height="48" rx="20" fill="#f5f5f5" fill-opacity="0.03" stroke="#f5f5f5" stroke-opacity="0.30" stroke-width="1"/>
+        <text x="500" y="68" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attacker sends HTTP request</text>
+
+        <!-- Node 2: ARM -->
+        <rect x="320" y="120" width="360" height="64" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="500" y="148" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ARM</text>
+        <text x="500" y="166" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">OOM in session_start() leaves BG(unserialize) dangling</text>
+
+        <!-- Node 3: RECLAIM -->
+        <rect x="320" y="212" width="360" height="64" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="500" y="240" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">RECLAIM</text>
+        <text x="500" y="258" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">multipart upload overwrites freed memory pre-RINIT</text>
+
+        <!-- Node 4: FORGE -->
+        <rect x="320" y="304" width="360" height="64" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="500" y="332" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">FORGE</text>
+        <text x="500" y="350" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">fake object planted, destructor = system()</text>
+
+        <!-- Node 5: FIRE (focal / accent) -->
+        <rect x="320" y="396" width="360" height="64" rx="20" fill="#f08a59" fill-opacity="0.08" stroke="#f08a59" stroke-width="1"/>
+        <text x="500" y="424" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">FIRE — remote code execution</text>
+        <text x="500" y="442" fill="#f08a59" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">session cleanup runs the attacker's command</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="500" x2="960" y2="500" stroke="#f5f5f5" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="40" y="516" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="40" y="532" width="24" height="12" rx="6" fill="#f5f5f5" fill-opacity="0.03" stroke="#f5f5f5" stroke-opacity="0.30" stroke-width="1"/>
+        <text x="72" y="542" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Request / outcome</text>
+
+        <rect x="240" y="532" width="24" height="12" rx="2" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="272" y="542" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Exploit stage</text>
+
+        <line x1="404" y1="538" x2="432" y2="538" stroke="#f08a59" stroke-width="1.4" marker-end="url(#php2shell-attack-chain-arrow-accent)"/>
+        <text x="440" y="542" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif">Critical trigger</text>
+      </svg>
